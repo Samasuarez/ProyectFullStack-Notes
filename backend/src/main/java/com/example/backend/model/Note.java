@@ -2,6 +2,8 @@ package com.example.backend.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "notes")
@@ -20,7 +22,14 @@ public class Note {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    // getters y setters
+    @ManyToMany
+    @JoinTable(
+        name = "note_categories",
+        joinColumns = @JoinColumn(name = "note_id"),
+        inverseJoinColumns = @JoinColumn(name = "category_id")
+    )
+    private Set<Category> categories = new HashSet<>();
+
     public Long getId() {
         return id;
     }
@@ -52,4 +61,13 @@ public class Note {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
+    public Set<Category> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(Set<Category> categories) {
+        this.categories = categories;
+    }
 }
+

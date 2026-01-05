@@ -17,39 +17,58 @@ public class NoteController {
         this.service = service;
     }
 
-    // Crear nota
+    @PostMapping("/_post-test")
+    public String postTest() {
+        return "POST WORKS";
+    }
     @PostMapping
     public Note create(@RequestBody Note note) {
         return service.create(note);
     }
 
-    // Listar notas activas
     @GetMapping("/active")
     public List<Note> getActive() {
         return service.getActiveNotes();
     }
 
-    // Listar notas archivadas
     @GetMapping("/archived")
     public List<Note> getArchived() {
         return service.getArchivedNotes();
     }
 
-    // Editar nota
     @PutMapping("/{id}")
     public Note update(@PathVariable Long id, @RequestBody Note note) {
         return service.update(id, note);
     }
 
-    // Eliminar nota
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
 
-    // Archivar / desarchivar
     @PatchMapping("/{id}/archive")
     public Note toggleArchive(@PathVariable Long id) {
         return service.toggleArchive(id);
+    }
+
+    @PostMapping("/{noteId}/categories/{categoryId}")
+    public Note addCategoryToNote(
+            @PathVariable Long noteId,
+            @PathVariable Long categoryId
+    ) {
+        return service.addCategoryToNote(noteId, categoryId);
+    }
+
+    @DeleteMapping("/{noteId}/categories/{categoryId}")
+    public Note removeCategoryFromNote(
+            @PathVariable Long noteId,
+            @PathVariable Long categoryId
+    ) {
+        return service.removeCategoryFromNote(noteId, categoryId);
+    }
+
+    @GetMapping("/by-category/{categoryId}")
+    public List<Note> getNotesByCategory(@PathVariable Long categoryId) {
+        return service.findNotesByCategory(categoryId);
     }
 }

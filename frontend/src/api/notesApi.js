@@ -21,3 +21,16 @@ export async function archiveNote(id) {
 export async function deleteNote(id) {
   await fetch(`${BASE_URL}/${id}`, { method: "DELETE" });
 }
+export async function addCategoryToNote(noteId, categoryId) {
+  await fetch(
+    `http://localhost:8080/api/notes/${noteId}/categories/${categoryId}`,
+    { method: "POST" }
+  );
+}
+
+export async function getNotesByCategory(categoryId) {
+  const res = await fetch(
+    `http://localhost:8080/api/notes/by-category/${categoryId}`
+  );
+  return res.json();
+}

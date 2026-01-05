@@ -3,11 +3,23 @@ export default function NotesList({ notes, onArchive, onDelete }) {
     <ul>
       {notes.map(note => (
         <li key={note.id}>
-          <strong>{note.title}</strong> — {note.content}
-          <button onClick={() => onArchive(note.id)}>Archive</button>
-          <button onClick={() => onDelete(note.id)}>Delete</button>
+          <strong>{note.title}</strong>
+          <p>{note.content}</p>
+
+          <div>
+            Categorías:{" "}
+            {note.categories.length > 0
+              ? note.categories.map(c => c.name).join(", ")
+              : "—"}
+          </div>
+
+          <button onClick={() => onArchive(note.id)}>Archivar</button>
+          <button onClick={() => onDelete(note.id)}>Eliminar</button>
         </li>
       ))}
     </ul>
   );
 }
+
+
+
